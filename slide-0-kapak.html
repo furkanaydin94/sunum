@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İSPER | Kapak</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Sidebar -->
+    <!-- Global Sidebar -->
+    <nav
+        class="fixed top-0 left-0 h-full w-16 bg-[#0f172a] border-r border-slate-800 flex flex-col items-center py-6 z-50">
+        <!-- Home (Active) -->
+        <a href="slide-0-kapak.html"
+            class="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-500/30 mb-6 transition-all hover:scale-105">
+            <i class="fas fa-home text-lg"></i>
+        </a>
+
+        <!-- Navigation Icons -->
+        <div class="flex flex-col gap-5 w-full items-center">
+            <!-- Vector Embedding (Slide 1) -->
+            <a href="slide-1-embedding.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-brain text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- AI Tools Demo -->
+            <a href="slide-demo-example.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-robot text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- Uygulama Örnekleri -->
+            <a href="slide-apps.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-globe text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- n8n Workflow -->
+            <a href="slide-2-n8n.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-project-diagram text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- Hizmetler -->
+            <a href="slide-hizmetler.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-hands-helping text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- Kriterler -->
+            <a href="slide-kriterler.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-list-check text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Scripts: Fullscreen & Keyboard Navigation -->
+    <script>
+        // Fullscreen Toggle
+        function toggleFullScreen() {
+            // Check if running inside Master Frame
+            if (window.parent && window.parent.toggleMasterFullScreen) {
+                window.parent.toggleMasterFullScreen();
+            } else {
+                // Fallback: Standalone mode
+                var doc = window.document;
+                var docEl = doc.documentElement;
+
+                var requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+                var cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+
+                if (!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                    requestFullScreen.call(docEl);
+                } else {
+                    cancelFullScreen.call(doc);
+                }
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowRight') {
+                window.location.href = 'slide-1-embedding.html';
+            }
+        });
+    </script>
+
+    <!-- Slide 0: Kapak -->
+    <div class="slide ml-16">
+        <div class="absolute inset-0 overflow-hidden">
+            <!-- Animated Gradient Orbs -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-purple-500/20 rounded-full blur-3xl animate-pulse"
+                style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-72 h-72 bg-pink-500/15 rounded-full blur-3xl animate-pulse"
+                style="animation-delay: 2s;"></div>
+
+            <!-- Full Screen Neural Network -->
+            <svg class="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 1200 700"
+                preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="6" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                    <linearGradient id="lineG" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.25" />
+                        <stop offset="50%" style="stop-color:#a855f7;stop-opacity:0.2" />
+                        <stop offset="100%" style="stop-color:#ec4899;stop-opacity:0.25" />
+                    </linearGradient>
+                    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:0.3" />
+                    </radialGradient>
+                </defs>
+
+                <!-- Dense Connection Web -->
+                <g stroke="url(#lineG)" stroke-width="1" fill="none" opacity="0.7">
+                    <line x1="150" y1="100" x2="350" y2="120" />
+                    <line x1="150" y1="100" x2="350" y2="220" />
+                    <line x1="150" y1="100" x2="350" y2="320" />
+                    <line x1="150" y1="100" x2="350" y2="420" />
+                    <line x1="150" y1="100" x2="350" y2="520" />
+                    <line x1="150" y1="100" x2="350" y2="600" />
+                    <line x1="150" y1="200" x2="350" y2="120" />
+                    <line x1="150" y1="200" x2="350" y2="220" />
+                    <line x1="150" y1="200" x2="350" y2="320" />
+                    <line x1="150" y1="200" x2="350" y2="420" />
+                    <line x1="150" y1="200" x2="350" y2="520" />
+                    <line x1="150" y1="200" x2="350" y2="600" />
+                    <line x1="150" y1="300" x2="350" y2="120" />
+                    <line x1="150" y1="300" x2="350" y2="220" />
+                    <line x1="150" y1="300" x2="350" y2="320" />
+                    <line x1="150" y1="300" x2="350" y2="420" />
+                    <line x1="150" y1="300" x2="350" y2="520" />
+                    <line x1="150" y1="300" x2="350" y2="600" />
+                    <line x1="150" y1="400" x2="350" y2="120" />
+                    <line x1="150" y1="400" x2="350" y2="220" />
+                    <line x1="150" y1="400" x2="350" y2="320" />
+                    <line x1="150" y1="400" x2="350" y2="420" />
+                    <line x1="150" y1="400" x2="350" y2="520" />
+                    <line x1="150" y1="400" x2="350" y2="600" />
+                    <line x1="150" y1="500" x2="350" y2="120" />
+                    <line x1="150" y1="500" x2="350" y2="220" />
+                    <line x1="150" y1="500" x2="350" y2="320" />
+                    <line x1="150" y1="500" x2="350" y2="420" />
+                    <line x1="150" y1="500" x2="350" y2="520" />
+                    <line x1="150" y1="500" x2="350" y2="600" />
+                    <line x1="150" y1="600" x2="350" y2="120" />
+                    <line x1="150" y1="600" x2="350" y2="220" />
+                    <line x1="150" y1="600" x2="350" y2="320" />
+                    <line x1="150" y1="600" x2="350" y2="420" />
+                    <line x1="150" y1="600" x2="350" y2="520" />
+                    <line x1="150" y1="600" x2="350" y2="600" />
+                    <line x1="370" y1="120" x2="600" y2="170" />
+                    <line x1="370" y1="120" x2="600" y2="350" />
+                    <line x1="370" y1="120" x2="600" y2="530" />
+                    <line x1="370" y1="220" x2="600" y2="170" />
+                    <line x1="370" y1="220" x2="600" y2="350" />
+                    <line x1="370" y1="220" x2="600" y2="530" />
+                    <line x1="370" y1="320" x2="600" y2="170" />
+                    <line x1="370" y1="320" x2="600" y2="350" />
+                    <line x1="370" y1="320" x2="600" y2="530" />
+                    <line x1="370" y1="420" x2="600" y2="170" />
+                    <line x1="370" y1="420" x2="600" y2="350" />
+                    <line x1="370" y1="420" x2="600" y2="530" />
+                    <line x1="370" y1="520" x2="600" y2="170" />
+                    <line x1="370" y1="520" x2="600" y2="350" />
+                    <line x1="370" y1="520" x2="600" y2="530" />
+                    <line x1="370" y1="600" x2="600" y2="170" />
+                    <line x1="370" y1="600" x2="600" y2="350" />
+                    <line x1="370" y1="600" x2="600" y2="530" />
+                    <line x1="620" y1="170" x2="850" y2="250" />
+                    <line x1="620" y1="170" x2="850" y2="450" />
+                    <line x1="620" y1="350" x2="850" y2="250" />
+                    <line x1="620" y1="350" x2="850" y2="450" />
+                    <line x1="620" y1="530" x2="850" y2="250" />
+                    <line x1="620" y1="530" x2="850" y2="450" />
+                    <line x1="870" y1="250" x2="1050" y2="350" />
+                    <line x1="870" y1="450" x2="1050" y2="350" />
+                </g>
+
+                <!-- Nodes with Premium Percentage Badges -->
+                <circle cx="150" cy="100" r="14" fill="url(#nodeGlow)" filter="url(#glow)" />
+                <g filter="url(#glow)">
+                    <rect x="168" y="88" width="32" height="18" rx="9" fill="rgba(15,23,42,0.8)" stroke="#fbbf24"
+                        stroke-width="1" />
+                    <text x="184" y="101" fill="#fbbf24" font-size="10" font-weight="600" text-anchor="middle"
+                        font-family="system-ui">87%</text>
+                </g>
+                <circle cx="150" cy="200" r="14" fill="none" stroke="#60a5fa" stroke-width="2" />
+                <circle cx="150" cy="300" r="14" fill="url(#nodeGlow)" filter="url(#glow)" />
+                <g filter="url(#glow)">
+                    <rect x="168" y="288" width="32" height="18" rx="9" fill="rgba(15,23,42,0.8)" stroke="#fbbf24"
+                        stroke-width="1" />
+                    <text x="184" y="301" fill="#fbbf24" font-size="10" font-weight="600" text-anchor="middle"
+                        font-family="system-ui">72%</text>
+                </g>
+                <circle cx="150" cy="400" r="14" fill="none" stroke="#60a5fa" stroke-width="2" />
+                <circle cx="150" cy="500" r="14" fill="none" stroke="#60a5fa" stroke-width="2" />
+                <circle cx="150" cy="600" r="14" fill="url(#nodeGlow)" filter="url(#glow)" />
+                <g filter="url(#glow)">
+                    <rect x="168" y="588" width="32" height="18" rx="9" fill="rgba(15,23,42,0.8)" stroke="#fbbf24"
+                        stroke-width="1" />
+                    <text x="184" y="601" fill="#fbbf24" font-size="10" font-weight="600" text-anchor="middle"
+                        font-family="system-ui">91%</text>
+                </g>
+                <circle cx="360" cy="120" r="14" fill="url(#nodeGlow)" filter="url(#glow)" />
+                <g filter="url(#glow)">
+                    <rect x="378" y="108" width="32" height="18" rx="9" fill="rgba(15,23,42,0.8)" stroke="#fbbf24"
+                        stroke-width="1" />
+                    <text x="394" y="121" fill="#fbbf24" font-size="10" font-weight="600" text-anchor="middle"
+                        font-family="system-ui">78%</text>
+                </g>
+                <circle cx="360" cy="220" r="14" fill="none" stroke="#a78bfa" stroke-width="2" />
+                <circle cx="360" cy="320" r="14" fill="none" stroke="#a78bfa" stroke-width="2" />
+                <circle cx="360" cy="420" r="14" fill="url(#nodeGlow)" filter="url(#glow)" />
+                <g filter="url(#glow)">
+                    <rect x="378" y="408" width="32" height="18" rx="9" fill="rgba(15,23,42,0.8)" stroke="#fbbf24"
+                        stroke-width="1" />
+                    <text x="394" y="421" fill="#fbbf24" font-size="10" font-weight="600" text-anchor="middle"
+                        font-family="system-ui">84%</text>
+                </g>
+                <circle cx="360" cy="520" r="14" fill="none" stroke="#a78bfa" stroke-width="2" />
+                <circle cx="360" cy="600" r="14" fill="none" stroke="#a78bfa" stroke-width="2" />
+                <circle cx="610" cy="170" r="14" fill="none" stroke="#c084fc" stroke-width="2" />
+                <circle cx="610" cy="350" r="14" fill="url(#nodeGlow)" filter="url(#glow)" />
+                <g filter="url(#glow)">
+                    <rect x="628" y="338" width="32" height="18" rx="9" fill="rgba(15,23,42,0.8)" stroke="#fbbf24"
+                        stroke-width="1" />
+                    <text x="644" y="351" fill="#fbbf24" font-size="10" font-weight="600" text-anchor="middle"
+                        font-family="system-ui">93%</text>
+                </g>
+                <circle cx="610" cy="530" r="14" fill="none" stroke="#c084fc" stroke-width="2" />
+                <circle cx="860" cy="250" r="14" fill="url(#nodeGlow)" filter="url(#glow)" />
+                <g filter="url(#glow)">
+                    <rect x="878" y="238" width="32" height="18" rx="9" fill="rgba(15,23,42,0.8)" stroke="#fbbf24"
+                        stroke-width="1" />
+                    <text x="894" y="251" fill="#fbbf24" font-size="10" font-weight="600" text-anchor="middle"
+                        font-family="system-ui">89%</text>
+                </g>
+                <circle cx="860" cy="450" r="14" fill="none" stroke="#f472b6" stroke-width="2" />
+                <circle cx="1050" cy="350" r="18" fill="url(#nodeGlow)" filter="url(#glow)" />
+                <g filter="url(#glow)">
+                    <rect x="1072" y="336" width="36" height="22" rx="11" fill="rgba(15,23,42,0.9)" stroke="#fbbf24"
+                        stroke-width="1.5" />
+                    <text x="1090" y="351" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle"
+                        font-family="system-ui">96%</text>
+                </g>
+
+                <!-- Animated Data Flows -->
+                <circle r="8" fill="#fbbf24" filter="url(#glow)">
+                    <animate attributeName="cx" values="150;360;610;860;1050" dur="4s" repeatCount="indefinite" />
+                    <animate attributeName="cy" values="100;120;350;250;350" dur="4s" repeatCount="indefinite" />
+                </circle>
+                <circle r="8" fill="#fbbf24" filter="url(#glow)">
+                    <animate attributeName="cx" values="150;360;610;860;1050" dur="4s" begin="1.3s"
+                        repeatCount="indefinite" />
+                    <animate attributeName="cy" values="300;420;350;450;350" dur="4s" begin="1.3s"
+                        repeatCount="indefinite" />
+                </circle>
+                <circle r="8" fill="#fbbf24" filter="url(#glow)">
+                    <animate attributeName="cx" values="150;360;610;860;1050" dur="4s" begin="2.6s"
+                        repeatCount="indefinite" />
+                    <animate attributeName="cy" values="600;220;170;250;350" dur="4s" begin="2.6s"
+                        repeatCount="indefinite" />
+                </circle>
+            </svg>
+        </div>
+
+        <!-- Floating Glass Card -->
+        <div class="absolute inset-0 flex items-center justify-center z-10">
+            <div class="text-center">
+                <h1 class="text-5xl md:text-6xl font-black mb-6 text-white drop-shadow-2xl">
+                    <span
+                        class="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">AI</span>
+                    <span class="text-slate-200 font-light"> Kurumsal</span>
+                </h1>
+
+                <div
+                    class="bg-slate-900/40 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-8 max-w-md mx-auto shadow-2xl">
+                    <p class="text-slate-300 text-lg mb-6">Yapay zeka araçlarının iş süreçlerinde kullanım senaryoları
+                    </p>
+
+                    <div class="flex justify-center gap-4 text-sm">
+                        <span
+                            class="px-4 py-2 bg-blue-500/20 text-blue-300 rounded-full border border-blue-500/30">Yaygın</span>
+                        <span
+                            class="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full border border-purple-500/30">Detaylı</span>
+                    </div>
+                </div>
+
+                <div
+                    class="mt-8 inline-flex items-center gap-3 bg-slate-800/50 backdrop-blur px-5 py-2 rounded-full border border-slate-700/50">
+                    <div
+                        class="w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        FA</div>
+                    <span class="text-slate-300 text-sm">Furkan Aydın</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnteraktif Sunum - Master Frame</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0f172a;
+            /* Match slide background */
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <iframe id="slideFrame" src="slide-0-kapak.html" allow="fullscreen" allowfullscreen></iframe>
+
+    <!-- Persistent Fullscreen Button (Lives in Master Frame) -->
+    <button onclick="toggleMasterFullScreen()"
+        style="position: fixed; top: 16px; right: 16px; z-index: 9999; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background-color: rgba(30, 41, 59, 0.9); border: 2px solid #475569; border-radius: 12px; color: #94a3b8; cursor: pointer; transition: all 0.2s;"
+        onmouseover="this.style.backgroundColor='#2563eb'; this.style.borderColor='#2563eb'; this.style.color='white'"
+        onmouseout="this.style.backgroundColor='rgba(30, 41, 59, 0.9)'; this.style.borderColor='#475569'; this.style.color='#94a3b8'">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 16v4h4M20 16v4h-4M4 8V4h4M20 8V4h-4" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <script>
+        // Master Fullscreen Function
+        // Called by child slides via window.parent.toggleMasterFullScreen()
+        window.toggleMasterFullScreen = function () {
+            var doc = window.document;
+            var docEl = doc.documentElement;
+
+            var requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+            var cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+
+            if (!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                requestFullScreen.call(docEl);
+            } else {
+                cancelFullScreen.call(doc);
+            }
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İSPER | AI Araçları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 24px;
+        }
+
+        /* Animated Background */
+        .bg-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-glow.gemini {
+            background: linear-gradient(135deg, #4285f4, #8b5cf6);
+            top: -200px;
+            left: 10%;
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        .bg-glow.notebook {
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            bottom: -200px;
+            right: 10%;
+            animation: float2 10s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(50px, 30px);
+            }
+        }
+
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-40px, -20px);
+            }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c084fc, #22d3ee, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-subtitle {
+            color: #64748b;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .cards-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Premium Tool Card */
+        .tool-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent, rgba(255, 255, 255, 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(148, 163, 184, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .tool-card.gemini:hover {
+            box-shadow: 0 30px 60px rgba(99, 102, 241, 0.2);
+        }
+
+        .tool-card.notebook:hover {
+            box-shadow: 0 30px 60px rgba(245, 158, 11, 0.2);
+        }
+
+        .card-header {
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-icon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.9;
+        }
+
+        .card-icon.gemini {
+            background: linear-gradient(135deg, #4285f4, #8b5cf6, #ec4899);
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.4);
+        }
+
+        .card-icon.notebook {
+            background: linear-gradient(135deg, #f97316, #eab308, #ef4444);
+            box-shadow: 0 8px 32px rgba(249, 115, 22, 0.4);
+        }
+
+        .card-icon i {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .card-title-area {
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Preview Area with Blur Effect */
+        .preview-area {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.2));
+        }
+
+        .preview-mockup {
+            width: 85%;
+            max-width: 360px;
+            aspect-ratio: 16/10;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 16px;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            filter: blur(2px);
+            opacity: 0.6;
+            transition: all 0.4s;
+        }
+
+        .tool-card:hover .preview-mockup {
+            filter: blur(1px);
+            opacity: 0.75;
+            transform: scale(1.02);
+        }
+
+        .mockup-header {
+            height: 32px;
+            background: rgba(30, 41, 59, 0.8);
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 6px;
+        }
+
+        .mockup-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #475569;
+        }
+
+        .mockup-content {
+            flex: 1;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mockup-line {
+            height: 8px;
+            background: rgba(71, 85, 105, 0.4);
+            border-radius: 4px;
+        }
+
+        .mockup-line.short {
+            width: 60%;
+        }
+
+        .mockup-line.medium {
+            width: 80%;
+        }
+
+        .mockup-line.long {
+            width: 100%;
+        }
+
+        .mockup-icon-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+            z-index: 2;
+        }
+
+        .mockup-icon-center.gemini {
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.9), rgba(139, 92, 246, 0.9));
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.5);
+        }
+
+        .mockup-icon-center.notebook {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.9), rgba(234, 179, 8, 0.9));
+            box-shadow: 0 12px 40px rgba(249, 115, 22, 0.5);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            padding: 20px 24px 24px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .action-btn.gemini-btn {
+            background: linear-gradient(135deg, #4285f4, #8b5cf6);
+            color: white;
+            box-shadow: 0 4px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .action-btn.gemini-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px rgba(99, 102, 241, 0.5);
+        }
+
+        /* NotebookLM Links */
+        .notebook-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .notebook-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: rgba(249, 115, 22, 0.08);
+            border: 1px solid rgba(249, 115, 22, 0.2);
+            border-radius: 14px;
+            color: #fbbf24;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .notebook-link:hover {
+            background: rgba(249, 115, 22, 0.15);
+            border-color: rgba(249, 115, 22, 0.4);
+            transform: translateX(6px);
+            box-shadow: 0 4px 20px rgba(249, 115, 22, 0.2);
+        }
+
+        .link-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(234, 179, 8, 0.2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #f97316;
+        }
+
+        .link-text {
+            flex: 1;
+            color: #e2e8f0;
+        }
+
+        .link-arrow {
+            color: #f97316;
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+
+        .notebook-link:hover .link-arrow {
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Glows -->
+    <div class="bg-glow gemini"></div>
+    <div class="bg-glow notebook"></div>
+
+    <!-- Global Sidebar -->
+    <nav
+        class="fixed top-0 left-0 h-full w-16 bg-[#0f172a]/80 backdrop-blur-xl border-r border-slate-800/50 flex flex-col items-center py-6 z-50">
+        <a href="slide-0-kapak.html"
+            class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 mb-6 transition-all group">
+            <i class="fas fa-home text-lg group-hover:scale-110 transition-transform"></i>
+        </a>
+        <div class="flex flex-col gap-5 w-full items-center">
+            <a href="slide-1-embedding.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-brain text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+            <!-- AI Tools Demo (Active) -->
+            <a href="slide-demo-example.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl bg-violet-600 text-white shadow-lg shadow-violet-500/30 transition-all hover:scale-105">
+                <i class="fas fa-robot text-lg"></i>
+            </a>
+            <!-- Uygulama Örnekleri -->
+            <a href="slide-apps.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-globe text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+            <!-- n8n Workflow -->
+            <a href="slide-2-n8n.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-project-diagram text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+            <!-- Hizmetler -->
+            <a href="slide-hizmetler.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-hands-helping text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+            <!-- Kriterler -->
+            <a href="slide-kriterler.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-list-check text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        function toggleFullScreen() {
+            if (window.parent && window.parent.toggleMasterFullScreen) {
+                window.parent.toggleMasterFullScreen();
+            } else {
+                var doc = window.document;
+                var docEl = doc.documentElement;
+                var requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+                var cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+                if (!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                    requestFullScreen.call(docEl);
+                } else {
+                    cancelFullScreen.call(doc);
+                }
+            }
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') {
+                window.location.href = 'slide-1-embedding.html';
+            } else if (event.key === 'ArrowRight') {
+                window.location.href = 'slide-apps.html';
+            }
+        });
+    </script>
+
+    <!-- Main Content -->
+    <div class="slide ml-16">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">Yaygın Kullanım Araçları</h1>
+            <p class="page-subtitle">Yapay zeka destekli çalışma ortamları</p>
+        </div>
+
+        <!-- Cards Container -->
+        <div class="cards-container">
+            <!-- Gemini Card -->
+            <div class="tool-card gemini">
+                <div class="card-header">
+                    <div class="card-icon gemini">
+                        <i class="fas fa-sparkles"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <div class="card-title">Google Gemini</div>
+                        <div class="card-subtitle">İSPER Asistanı - Yapay Zeka Sohbet</div>
+                    </div>
+                </div>
+
+                <div class="preview-area">
+                    <div class="preview-mockup">
+                        <div class="mockup-header">
+                            <span class="mockup-dot"></span>
+                            <span class="mockup-dot"></span>
+                            <span class="mockup-dot"></span>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-line long"></div>
+                            <div class="mockup-line medium"></div>
+                            <div class="mockup-line short"></div>
+                            <div class="mockup-line long"></div>
+                            <div class="mockup-line medium"></div>
+                        </div>
+                    </div>
+                    <div class="mockup-icon-center gemini">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="https://gemini.google.com/gem/1OiKkmePRJobxMpvtCRFlogHKnOC79oGe?usp=sharing"
+                        target="_blank" class="action-btn gemini-btn">
+                        <i class="fas fa-external-link-alt"></i>
+                        Gemini'yi Aç
+                    </a>
+                </div>
+            </div>
+
+            <!-- NotebookLM Card -->
+            <div class="tool-card notebook">
+                <div class="card-header">
+                    <div class="card-icon notebook">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <div class="card-title">NotebookLM</div>
+                        <div class="card-subtitle">Doküman Analizi & Ses Özetleri</div>
+                    </div>
+                </div>
+
+                <div class="preview-area">
+                    <div class="preview-mockup">
+                        <div class="mockup-header">
+                            <span class="mockup-dot"></span>
+                            <span class="mockup-dot"></span>
+                            <span class="mockup-dot"></span>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-line medium"></div>
+                            <div class="mockup-line long"></div>
+                            <div class="mockup-line short"></div>
+                            <div class="mockup-line long"></div>
+                            <div class="mockup-line medium"></div>
+                        </div>
+                    </div>
+                    <div class="mockup-icon-center notebook">
+                        <i class="fas fa-file-audio"></i>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <div class="notebook-links">
+                        <a href="https://notebooklm.google.com/notebook/9d0c8c51-ee0a-4e59-96cd-8340a3874dc9?pli=1"
+                            target="_blank" class="notebook-link">
+                            <span class="link-icon">1</span>
+                            <span class="link-text">Sayıştay Denetim Raporu</span>
+                            <i class="fas fa-arrow-right link-arrow"></i>
+                        </a>
+                        <a href="https://notebooklm.google.com/notebook/2e1f02f6-9fa0-47fe-836b-2f25f80e4c9d"
+                            target="_blank" class="notebook-link">
+                            <span class="link-icon">2</span>
+                            <span class="link-text">İş Gücü Piyasası Raporu</span>
+                            <i class="fas fa-arrow-right link-arrow"></i>
+                        </a>
+                        <a href="https://notebooklm.google.com/notebook/ec0a4959-314f-4aad-baed-5448080c85d2"
+                            target="_blank" class="notebook-link">
+                            <span class="link-icon">3</span>
+                            <span class="link-text">İş Kanunu</span>
+                            <i class="fas fa-arrow-right link-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google AI Studio Card -->
+            <div class="tool-card studio">
+                <div class="card-header">
+                    <div class="card-icon studio"
+                        style="background: linear-gradient(135deg, #ea4335, #fbbc04, #34a853, #4285f4); box-shadow: 0 8px 32px rgba(66, 133, 244, 0.4);">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="card-title-area">
+                        <div class="card-title">Google AI Studio</div>
+                        <div class="card-subtitle">Geliştirici Arayüzü</div>
+                    </div>
+                </div>
+
+                <div class="preview-area">
+                    <div class="preview-mockup">
+                        <div class="mockup-header">
+                            <span class="mockup-dot"></span>
+                            <span class="mockup-dot"></span>
+                            <span class="mockup-dot"></span>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-line short"></div>
+                            <div class="mockup-line long"></div>
+                            <div class="mockup-line medium"></div>
+                            <div class="mockup-line long"></div>
+                            <div class="mockup-line short"></div>
+                        </div>
+                    </div>
+                    <div class="mockup-icon-center"
+                        style="background: linear-gradient(135deg, rgba(234, 67, 53, 0.9), rgba(66, 133, 244, 0.9)); box-shadow: 0 12px 40px rgba(66, 133, 244, 0.5);">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="https://aistudio.google.com/" target="_blank" class="action-btn"
+                        style="background: linear-gradient(135deg, #ea4335, #4285f4); color: white; box-shadow: 0 4px 24px rgba(66, 133, 244, 0.4);">
+                        <i class="fas fa-external-link-alt"></i>
+                        AI Studio'yu Aç
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

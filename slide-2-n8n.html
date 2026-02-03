@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İSPER | n8n Otomasyon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .slide {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+        }
+
+        .node-canvas {
+            background-color: #1e293b;
+            background-image: radial-gradient(#334155 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            flex-grow: 1;
+            min-height: 320px;
+        }
+
+        .n8n-node {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            color: #1e293b;
+            padding: 14px 16px;
+            border-radius: 12px;
+            width: 200px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            z-index: 10;
+            border: 2px solid transparent;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .n8n-node:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .n8n-node.active {
+            border-color: #f97316;
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.7), 0 4px 20px rgba(0, 0, 0, 0.4);
+            transform: scale(1.05);
+        }
+
+        .node-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .node-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .node-description {
+            font-size: 10px;
+            color: #64748b;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .node-status {
+            font-size: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 5px 8px;
+            border-radius: 4px;
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .node-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white;
+            font-size: 8px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 8px;
+            text-transform: uppercase;
+        }
+
+        /* Connection Lines */
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #475569, #64748b);
+            z-index: 1;
+            transform-origin: left center;
+            border-radius: 1px;
+        }
+
+        .data-packet {
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #f97316, #fb923c);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 15;
+            display: none;
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.8);
+        }
+
+        .running .connection-line {
+            background: linear-gradient(90deg, #475569, #f97316, #fb923c, #f97316, #475569);
+            background-size: 300% 100%;
+            animation: moveGradient 1.5s linear infinite;
+        }
+
+        @keyframes moveGradient {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        .phone-container {
+            width: 320px;
+            height: auto;
+            max-height: 85vh;
+            min-height: 500px;
+            background: #000;
+            border: 8px solid #1e293b;
+            border-radius: 35px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 20px;
+            background: #000;
+            border-radius: 0 0 12px 12px;
+            z-index: 20;
+        }
+
+        .whatsapp-header {
+            background: linear-gradient(135deg, #075e54, #128c7e);
+            color: white;
+            padding: 30px 12px 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .whatsapp-body {
+            background: linear-gradient(180deg, #e5ddd5 0%, #d9cfc3 100%);
+            flex-grow: 1;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            max-height: 300px;
+        }
+
+        .message {
+            max-width: 90%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            position: relative;
+            animation: msgIn 0.3s ease-out;
+            line-height: 1.4;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #dcf8c6, #c5f0a5);
+            color: #000;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: white;
+            color: #000;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.received.report {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-left: 3px solid #2196f3;
+        }
+
+        @keyframes msgIn {
+            from {
+                transform: scale(0.9) translateY(5px);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .suggestion-btn {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            color: #075e54;
+            border: 1px solid #128c7e;
+            padding: 10px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .suggestion-btn:hover {
+            background: linear-gradient(135deg, #075e54, #128c7e);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .suggestion-btn i {
+            font-size: 14px;
+        }
+
+        .scenario-tab {
+            padding: 5px 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .scenario-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+        }
+
+        .scenario-tab.active {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-color: #f97316;
+            color: white;
+        }
+
+        .status-console {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse 1.5s infinite;
+        }
+
+        .status-dot.running {
+            background: #f97316;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .status-log {
+            font-size: 11px;
+            color: #f97316;
+            white-space: pre-wrap;
+            min-height: 50px;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+
+        .output-panel {
+            background: linear-gradient(145deg, #1e3a5f, #1e293b);
+            border: 1px solid #3b82f6;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 8px;
+        }
+
+        .output-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #60a5fa;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .output-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .output-stat {
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .output-stat-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #60a5fa;
+        }
+
+        .output-stat-label {
+            font-size: 8px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            min-width: 0;
+            gap: 8px;
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Slide 2: n8n İnteraktif Arayüz -->
+    <!-- Global Sidebar -->
+    <!-- Global Sidebar -->
+    <nav
+        class="fixed top-0 left-0 h-full w-16 bg-[#0f172a] border-r border-slate-800 flex flex-col items-center py-6 z-50">
+        <!-- Home -->
+        <a href="slide-0-kapak.html"
+            class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 mb-6 transition-all group">
+            <i class="fas fa-home text-lg group-hover:scale-110 transition-transform"></i>
+        </a>
+
+        <!-- Navigation Icons -->
+        <div class="flex flex-col gap-5 w-full items-center">
+            <!-- Vector Embedding (Slide 1) -->
+            <a href="slide-1-embedding.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-brain text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- AI Tools Demo -->
+            <a href="slide-demo-example.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-robot text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- Uygulama Örnekleri -->
+            <a href="slide-apps.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-globe text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- n8n Workflow (Active) -->
+            <a href="slide-2-n8n.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-600 text-white shadow-lg shadow-orange-500/30 transition-all hover:scale-105">
+                <i class="fas fa-project-diagram text-lg"></i>
+            </a>
+
+            <!-- Hizmetler -->
+            <a href="slide-hizmetler.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-hands-helping text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- Kriterler -->
+            <a href="slide-kriterler.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-list-check text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Scripts: Fullscreen & Keyboard Navigation -->
+    <script>
+        // Fullscreen Toggle
+        function toggleFullScreen() {
+            // Check if running inside Master Frame
+            if (window.parent && window.parent.toggleMasterFullScreen) {
+                window.parent.toggleMasterFullScreen();
+            } else {
+                // Fallback: Standalone mode
+                var doc = window.document;
+                var docEl = doc.documentElement;
+
+                var requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+                var cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+
+                if (!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                    requestFullScreen.call(docEl);
+                } else {
+                    cancelFullScreen.call(doc);
+                }
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') {
+                window.location.href = 'slide-apps.html';
+            } else if (event.key === 'ArrowRight') {
+                window.location.href = 'slide-hizmetler.html';
+            }
+        });
+    </script>
+
+    <!-- Slide 2: n8n Otomasyon -->
+    <div class="slide ml-16">
+        <div class="h-full flex gap-4">
+            <!-- Sol: WhatsApp Phone -->
+            <div class="flex flex-col items-center">
+                <div class="phone-container">
+                    <div class="phone-notch"></div>
+                    <div class="whatsapp-header">
+                        <i class="fas fa-arrow-left text-sm"></i>
+                        <div
+                            class="w-8 h-8 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center text-slate-600">
+                            <i class="fas fa-robot text-sm"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold">İSPER Sistem Asistanı</div>
+                            <div class="text-[10px] opacity-80 flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span> çevrimiçi
+                            </div>
+                        </div>
+                    </div>
+                    <div class="whatsapp-body" id="chatBody">
+                        <div class="message received">👋 Merhaba! İSPER Veri Sistemine hoş geldin.</div>
+                    </div>
+                    <div class="p-2 bg-white flex flex-col gap-2 border-t">
+                        <div class="scenario-tabs flex gap-1 flex-wrap mb-2" id="scenarioTabs">
+                            <div class="scenario-tab active" data-scenario="hizmet">🏥 Hizmet</div>
+                            <div class="scenario-tab" data-scenario="risk">⚠️ Risk</div>
+                            <div class="scenario-tab" data-scenario="personel">👥 Personel</div>
+                            <div class="scenario-tab" data-scenario="istatistik">📊 İstatistik</div>
+                        </div>
+                        <div id="suggestionContainer">
+                            <!-- Hizmet Raporu -->
+                            <div class="suggestion-group" data-scenario="hizmet">
+                                <button class="suggestion-btn w-full mb-1"
+                                    onclick="startWorkflow('Bakırköy çocuk hizmetleri raporu hazırla.', 'hizmet')">
+                                    <i class="fas fa-child text-blue-500"></i>
+                                    <span>Bakırköy çocuk hizmetleri?</span>
+                                </button>
+                                <button class="suggestion-btn w-full mb-1"
+                                    onclick="startWorkflow('Sarıyer engelli hizmetleri güncel durum.', 'hizmet')">
+                                    <i class="fas fa-wheelchair text-purple-500"></i>
+                                    <span>Sarıyer engelli hizmetleri?</span>
+                                </button>
+                                <button class="suggestion-btn w-full"
+                                    onclick="startWorkflow('Kadıköy yaşlı bakım hizmetleri.', 'hizmet')">
+                                    <i class="fas fa-user-clock text-teal-500"></i>
+                                    <span>Kadıköy yaşlı bakım?</span>
+                                </button>
+                            </div>
+
+                            <!-- Risk Analizi -->
+                            <div class="suggestion-group hidden" data-scenario="risk">
+                                <button class="suggestion-btn w-full mb-1"
+                                    onclick="startWorkflow('Esenyurt bölgesi sosyal risk analizi.', 'risk')">
+                                    <i class="fas fa-exclamation-triangle text-red-500"></i>
+                                    <span>Esenyurt sosyal risk</span>
+                                </button>
+                                <button class="suggestion-btn w-full mb-1"
+                                    onclick="startWorkflow('Bağcılar mahalle bazlı risk haritası.', 'risk')">
+                                    <i class="fas fa-map-marker-alt text-orange-500"></i>
+                                    <span>Bağcılar risk haritası</span>
+                                </button>
+                                <button class="suggestion-btn w-full"
+                                    onclick="startWorkflow('Esenler yoksulluk endeksi raporu.', 'risk')">
+                                    <i class="fas fa-chart-pie text-yellow-500"></i>
+                                    <span>Esenler yoksulluk endeksi</span>
+                                </button>
+                            </div>
+
+                            <!-- Personel -->
+                            <div class="suggestion-group hidden" data-scenario="personel">
+                                <button class="suggestion-btn w-full mb-1"
+                                    onclick="startWorkflow('Beyoğlu sosyal çalışmacı sayısı.', 'personel')">
+                                    <i class="fas fa-users text-blue-500"></i>
+                                    <span>Beyoğlu sosyal çalışmacı</span>
+                                </button>
+                                <button class="suggestion-btn w-full mb-1"
+                                    onclick="startWorkflow('Fatih personel iş yükü analizi.', 'personel')">
+                                    <i class="fas fa-tasks text-green-500"></i>
+                                    <span>Fatih personel iş yükü</span>
+                                </button>
+                                <button class="suggestion-btn w-full"
+                                    onclick="startWorkflow('Şişli ekip performans özeti.', 'personel')">
+                                    <i class="fas fa-chart-line text-indigo-500"></i>
+                                    <span>Şişli ekip performansı</span>
+                                </button>
+                            </div>
+
+                            <!-- İstatistik -->
+                            <div class="suggestion-group hidden" data-scenario="istatistik">
+                                <button class="suggestion-btn w-full mb-1"
+                                    onclick="startWorkflow('Avrupa yakası aylık hizmet istatistikleri.', 'istatistik')">
+                                    <i class="fas fa-chart-bar text-cyan-500"></i>
+                                    <span>Avrupa yakası istatistik</span>
+                                </button>
+                                <button class="suggestion-btn w-full mb-1"
+                                    onclick="startWorkflow('Anadolu yakası başvuru trendi.', 'istatistik')">
+                                    <i class="fas fa-arrow-trend-up text-pink-500"></i>
+                                    <span>Anadolu yakası trend</span>
+                                </button>
+                                <button class="suggestion-btn w-full"
+                                    onclick="startWorkflow('İstanbul geneli karşılaştırmalı analiz.', 'istatistik')">
+                                    <i class="fas fa-balance-scale text-amber-500"></i>
+                                    <span>İstanbul karşılaştırma</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ: n8n Canvas ve Paneller -->
+            <div class="right-panel">
+                <div class="header-row flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-extrabold uppercase tracking-tight">N8N & Gemini 3 Ajan Akışı</h2>
+                        <p class="text-slate-400 text-xs">WhatsApp etkileşimiyle tetiklenen dinamik raporlama mimarisi
+                        </p>
+                    </div>
+                </div>
+
+                <div class="node-canvas" id="n8nCanvas">
+                    <!-- Connection Lines will be drawn dynamically -->
+
+                    <!-- Node 1: WhatsApp Trigger -->
+                    <div class="n8n-node" id="node1" style="top: 130px; left: 30px;">
+                        <div class="node-icon bg-gradient-to-br from-green-500 to-green-600">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="node-title">WhatsApp Trigger</div>
+                        <div class="node-description">Gelen mesajları dinler ve iş akışını başlatır</div>
+                        <div class="node-status" id="node1-val">⏳ Bekleniyor...</div>
+                    </div>
+
+                    <!-- Node 2: Gemini AI -->
+                    <div class="n8n-node" id="node2" style="top: 130px; left: 280px;">
+                        <div class="node-badge">AI</div>
+                        <div class="node-icon bg-gradient-to-br from-blue-500 to-blue-600">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="node-title">Niyet & Filtre Analizi</div>
+                        <div class="node-description">Gemini 3 ile doğal dil işleme</div>
+                        <div class="node-status" id="node2-val">🔄 Hazır</div>
+                    </div>
+
+                    <!-- Node 3: SQL Connector -->
+                    <div class="n8n-node" id="node3" style="top: 35px; left: 530px;">
+                        <div class="node-icon bg-gradient-to-br from-purple-500 to-purple-600">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="node-title">Veri Sorgulama</div>
+                        <div class="node-description">SQL sorguları çalıştırır</div>
+                        <div class="node-status" id="node3-val">💾 Hazır</div>
+                    </div>
+
+                    <!-- Node 4: Report Generator -->
+                    <div class="n8n-node" id="node4" style="top: 225px; left: 530px;">
+                        <div class="node-icon bg-gradient-to-br from-red-500 to-red-600">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="node-title">Rapor Sentezi</div>
+                        <div class="node-description">AI destekli rapor oluşturma</div>
+                        <div class="node-status" id="node4-val">📄 Hazır</div>
+                    </div>
+
+                    <!-- Node 5: WhatsApp Out -->
+                    <div class="n8n-node" id="node5" style="top: 130px; left: 780px;">
+                        <div class="node-icon bg-gradient-to-br from-green-500 to-green-600">
+                            <i class="fas fa-reply"></i>
+                        </div>
+                        <div class="node-title">Yanıt Gönder</div>
+                        <div class="node-description">Sonuçları kullanıcıya iletir</div>
+                        <div class="node-status" id="node5-val">📤 Hazır</div>
+                    </div>
+
+                    <div id="packet" class="data-packet"></div>
+                </div>
+
+                <!-- Bottom Panels -->
+                <div class="bottom-panels">
+                    <!-- Status Console -->
+                    <div class="status-console">
+                        <div class="status-header flex items-center gap-2 mb-2 pb-2 border-b border-slate-600">
+                            <div class="status-dot" id="statusDot"></div>
+                            <span class="text-xs font-bold text-slate-300">Sistem Konsolu</span>
+                            <span class="text-[10px] text-slate-500 ml-auto" id="timestamp"></span>
+                        </div>
+                        <div class="status-log text-xs text-orange-400" id="statusConsole">> Beklemede. Lütfen telefon
+                            üzerinden bir sorgu seçin.</div>
+                    </div>
+
+                    <!-- Output Results Panel -->
+                    <div class="output-panel" id="outputPanel" style="display: none;">
+                        <div class="output-header flex items-center gap-2 text-blue-400 font-bold text-xs mb-2">
+                            <i class="fas fa-check-circle text-green-400"></i>
+                            <span>Sorgu Sonuçları</span>
+                        </div>
+                        <div class="output-content grid grid-cols-3 gap-2">
+                            <div class="output-stat">
+                                <div class="output-stat-value" id="statHizmet">-</div>
+                                <div class="output-stat-label">Hizmet</div>
+                            </div>
+                            <div class="output-stat">
+                                <div class="output-stat-value" id="statPersonel">-</div>
+                                <div class="output-stat-label">Personel</div>
+                            </div>
+                            <div class="output-stat">
+                                <div class="output-stat-value" id="statKatsayi">-</div>
+                                <div class="output-stat-label">Katsayı</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isWorkflowRunning = false;
+
+        // Initialization
+        window.onload = () => {
+            redrawLines();
+            updateTimestamp();
+            setInterval(updateTimestamp, 1000);
+        };
+
+        window.onresize = () => {
+            redrawLines();
+        };
+
+        // Timestamp
+        function updateTimestamp() {
+            const el = document.getElementById('timestamp');
+            if (el) el.innerText = new Date().toLocaleTimeString('tr-TR');
+        }
+
+        // Scenario Tabs
+        document.querySelectorAll('.scenario-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.scenario-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const scenario = tab.dataset.scenario;
+                document.querySelectorAll('.suggestion-group').forEach(g => {
+                    g.classList.add('hidden');
+                    g.classList.remove('active');
+                });
+                const targetGroup = document.querySelector(`.suggestion-group[data-scenario="${scenario}"]`);
+                if (targetGroup) {
+                    targetGroup.classList.remove('hidden');
+                    targetGroup.classList.add('active');
+                }
+            });
+        });
+
+        // Advanced Workflow Function
+        async function startWorkflow(messageText, type) {
+            if (isWorkflowRunning) return;
+            isWorkflowRunning = true;
+
+            const chatBody = document.getElementById('chatBody');
+            const statusConsole = document.getElementById('statusConsole');
+            const statusDot = document.getElementById('statusDot');
+            const packet = document.getElementById('packet');
+            const outputPanel = document.getElementById('outputPanel');
+            const canvas = document.getElementById('n8nCanvas');
+
+            statusDot.classList.add('running');
+            canvas.classList.add('running'); // Start Line Animation
+
+            outputPanel.style.display = 'none';
+            updateTimestamp();
+
+            addMessage(messageText, 'sent');
+            statusConsole.innerText = `> WhatsApp Webhook Tetiklendi\n> "${messageText}"`;
+
+            const node1 = document.getElementById('node1');
+            const node1Val = document.getElementById('node1-val');
+            const node2 = document.getElementById('node2');
+            const node2Val = document.getElementById('node2-val');
+            const node3 = document.getElementById('node3');
+            const node3Val = document.getElementById('node3-val');
+            const node4 = document.getElementById('node4');
+            const node4Val = document.getElementById('node4-val');
+            const node5 = document.getElementById('node5');
+            const node5Val = document.getElementById('node5-val');
+
+            node1Val.innerText = "✅ Alındı";
+            node2Val.innerText = "🔄 Hazır";
+            node3Val.innerText = "💾 Hazır";
+            node4Val.innerText = "📄 Hazır";
+            node5Val.innerText = "📤 Hazır";
+
+            // Node 1
+            node1.classList.add('active');
+            await movePacket(node1, node2, packet);
+            node1.classList.remove('active');
+
+            // Node 2
+            node2.classList.add('active');
+            node2Val.innerText = "🧠 Analiz...";
+            statusConsole.innerText += `\n\n> Gemini 3 işleniyor...`;
+            await new Promise(r => setTimeout(r, 800));
+
+            let ilce = "İstanbul";
+            let hedef = "Genel";
+            let recordCount = Math.floor(Math.random() * 30) + 10;
+            let personelCount = Math.floor(Math.random() * 80) + 20;
+            let katsayi = (Math.random() * 0.5 + 0.5).toFixed(2);
+
+            if (messageText.includes("Bakırköy")) ilce = "Bakırköy";
+            else if (messageText.includes("Sarıyer")) ilce = "Sarıyer";
+            else if (messageText.includes("Kadıköy")) ilce = "Kadıköy";
+
+            if (messageText.includes("çocuk")) hedef = "Çocuk";
+            else if (messageText.includes("engelli")) hedef = "Engelli";
+            else if (messageText.includes("yaşlı")) hedef = "Yaşlı";
+            else if (messageText.includes("risk")) hedef = "Risk";
+
+            node2Val.innerText = `📍 ${ilce} 🎯${hedef}`;
+            statusConsole.innerText += `\n> İlçe: ${ilce}, Hedef: ${hedef}`;
+
+            await movePacket(node2, node3, packet);
+            node2.classList.remove('active');
+
+            // Node 3
+            node3.classList.add('active');
+            node3Val.innerText = "🔍 Sorgu...";
+            await new Promise(r => setTimeout(r, 600));
+            node3Val.innerText = `✅ ${recordCount} kayıt`;
+            await movePacket(node3, node4, packet);
+            node3.classList.remove('active');
+
+            // Node 4
+            node4.classList.add('active');
+            node4Val.innerText = "⚙️ Üretiliyor...";
+            await new Promise(r => setTimeout(r, 1000));
+            node4Val.innerText = "✅ PDF hazır";
+            await movePacket(node4, node5, packet);
+            node4.classList.remove('active');
+
+            // Node 5
+            node5.classList.add('active');
+            node5Val.innerText = "📤 Gönderiliyor...";
+
+            let responseMsg = `📊 ${ilce} ${hedef} Raporu\n\n• Hizmet: ${recordCount}\n• Personel: ${personelCount}\n• Katsayı: ${katsayi}\n\n📄 İndirmek için dokunun.`;
+
+            addMessage(responseMsg, 'received report');
+
+            node5Val.innerText = "✅ Gönderildi";
+            statusConsole.innerText += `\n\n> ✅ Tamamlandı`;
+
+            outputPanel.style.display = 'block';
+            document.getElementById('statHizmet').innerText = recordCount;
+            document.getElementById('statPersonel').innerText = personelCount;
+            document.getElementById('statKatsayi').innerText = katsayi;
+
+            await new Promise(r => setTimeout(r, 800));
+            node5.classList.remove('active');
+            statusDot.classList.remove('running');
+            canvas.classList.remove('running'); // Stop Line Animation
+
+            isWorkflowRunning = false;
+        }
+
+        function addMessage(text, type) {
+            const chatBody = document.getElementById('chatBody');
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+            if (type.includes('report')) div.classList.add('report');
+            div.innerText = text;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function movePacket(startNode, endNode, packet) {
+            return new Promise(resolve => {
+                const s = startNode.getBoundingClientRect();
+                const e = endNode.getBoundingClientRect();
+                const canvas = document.getElementById('n8nCanvas').getBoundingClientRect();
+
+                packet.style.display = 'block';
+                packet.style.left = (s.left - canvas.left + s.width / 2) + 'px';
+                packet.style.top = (s.top - canvas.top + s.height / 2) + 'px';
+
+                const targetX = (e.left - canvas.left + e.width / 2);
+                const targetY = (e.top - canvas.top + e.height / 2);
+
+                packet.animate([
+                    { left: packet.style.left, top: packet.style.top },
+                    { left: targetX + 'px', top: targetY + 'px' }
+                ], {
+                    duration: 500,
+                    easing: 'ease-in-out'
+                }).onfinish = () => {
+                    packet.style.display = 'none';
+                    resolve();
+                };
+            });
+        }
+
+        // ==========================================
+        // DYNAMIC LINE DRAWING ENGINE
+        // ==========================================
+        function redrawLines() {
+            const canvas = document.getElementById('n8nCanvas');
+            if (!canvas) return;
+
+            // Remove existing lines
+            canvas.querySelectorAll('.connection-line').forEach(l => l.remove());
+
+            // Define connections
+            const pairs = [
+                ['node1', 'node2'],
+                ['node2', 'node3'],
+                ['node3', 'node4'],
+                ['node2', 'node4'],
+                ['node4', 'node5']
+            ];
+
+            pairs.forEach(pair => {
+                const n1 = document.getElementById(pair[0]);
+                const n2 = document.getElementById(pair[1]);
+                if (n1 && n2) drawLine(n1, n2, canvas);
+            });
+        }
+
+        function drawLine(n1, n2, canvas) {
+            const line = document.createElement('div');
+            line.className = 'connection-line';
+
+            // Coordinates relative to viewport
+            const r1 = n1.getBoundingClientRect();
+            const r2 = n2.getBoundingClientRect();
+            const rc = canvas.getBoundingClientRect();
+
+            // Calculate start and end points (Centering on nodes)
+            const x1 = r1.left - rc.left + r1.width / 2;
+            const y1 = r1.top - rc.top + r1.height / 2;
+            const x2 = r2.left - rc.left + r2.width / 2;
+            const y2 = r2.top - rc.top + r2.height / 2;
+
+            const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+            const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+
+            line.style.width = length + 'px';
+            line.style.left = x1 + 'px';
+            line.style.top = y1 + 'px';
+            line.style.transform = `rotate(${angle}deg)`;
+
+            canvas.appendChild(line);
+        }
+    </script>
+</body>
+
+</html>

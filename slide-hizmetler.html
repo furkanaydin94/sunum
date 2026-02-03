@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İSPER | Hizmetler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .app-frame {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1e293b;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+            margin: 16px;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-bottom: 1px solid #475569;
+        }
+
+        .browser-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .browser-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .browser-dots span:nth-child(1) {
+            background: #ef4444;
+        }
+
+        .browser-dots span:nth-child(2) {
+            background: #eab308;
+        }
+
+        .browser-dots span:nth-child(3) {
+            background: #22c55e;
+        }
+
+        .url-bar {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #0f172a;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .url-bar i {
+            color: #22c55e;
+        }
+
+        .app-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .app-title-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .iframe-container {
+            flex: 1;
+            position: relative;
+            background: white;
+        }
+
+        .iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .open-external-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .open-external-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.5);
+        }
+
+        .page-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            z-index: 10;
+        }
+
+        .page-badge-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+
+        .page-badge-text {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .page-badge-subtitle {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Global Sidebar -->
+    <nav
+        class="fixed top-0 left-0 h-full w-16 bg-[#0f172a] border-r border-slate-800 flex flex-col items-center py-6 z-50">
+        <!-- Home -->
+        <a href="slide-0-kapak.html"
+            class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 mb-6 transition-all group">
+            <i class="fas fa-home text-lg group-hover:scale-110 transition-transform"></i>
+        </a>
+
+        <!-- Navigation Icons -->
+        <div class="flex flex-col gap-5 w-full items-center">
+            <!-- Vector Embedding (Slide 1) -->
+            <a href="slide-1-embedding.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-brain text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- AI Tools Demo -->
+            <a href="slide-demo-example.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-robot text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- Uygulama Örnekleri -->
+            <a href="slide-apps.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-globe text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- n8n Workflow -->
+            <a href="slide-2-n8n.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-project-diagram text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+
+            <!-- Hizmetler (Active) -->
+            <a href="slide-hizmetler.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl bg-emerald-600 text-white shadow-lg shadow-emerald-500/30 transition-all hover:scale-105">
+                <i class="fas fa-hands-helping text-lg"></i>
+            </a>
+
+            <!-- Kriterler -->
+            <a href="slide-kriterler.html"
+                class="w-10 h-10 flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all group">
+                <i class="fas fa-list-check text-lg group-hover:scale-110 transition-transform"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Scripts: Fullscreen & Keyboard Navigation -->
+    <script>
+        // Fullscreen Toggle
+        function toggleFullScreen() {
+            if (window.parent && window.parent.toggleMasterFullScreen) {
+                window.parent.toggleMasterFullScreen();
+            } else {
+                var doc = window.document;
+                var docEl = doc.documentElement;
+
+                var requestFullScreen = docEl.requestFullscreen || docEl.mozRequestFullScreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+                var cancelFullScreen = doc.exitFullscreen || doc.mozCancelFullScreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+
+                if (!doc.fullscreenElement && !doc.mozFullScreenElement && !doc.webkitFullscreenElement && !doc.msFullscreenElement) {
+                    requestFullScreen.call(docEl);
+                } else {
+                    cancelFullScreen.call(doc);
+                }
+            }
+        }
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowLeft') {
+                window.location.href = 'slide-2-n8n.html';
+            } else if (event.key === 'ArrowRight') {
+                window.location.href = 'slide-kriterler.html';
+            }
+        });
+    </script>
+
+    <!-- Main Content -->
+    <div class="slide ml-16">
+        <div class="app-frame">
+            <!-- Browser Header -->
+            <div class="app-header">
+                <div class="browser-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="url-bar">
+                    <i class="fas fa-lock"></i>
+                    <span>furkanaydin94.github.io/hizmetler/index.html</span>
+                </div>
+
+                <div class="app-title">
+                    <div class="app-title-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <span>Sosyal Hizmetler</span>
+                </div>
+            </div>
+
+            <!-- Embedded App -->
+            <div class="iframe-container">
+                <iframe src="https://furkanaydin94.github.io/hizmetler/index.html" title="Sosyal Hizmetler"
+                    allow="fullscreen">
+                </iframe>
+
+                <!-- Badge -->
+                <div class="page-badge">
+                    <div class="page-badge-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div>
+                        <div class="page-badge-text">Hizmetler</div>
+                        <div class="page-badge-subtitle">Kurumsal Hizmet Kataloğu</div>
+                    </div>
+                </div>
+
+                <!-- External Link -->
+                <a href="https://furkanaydin94.github.io/hizmetler/index.html" target="_blank"
+                    class="open-external-btn">
+                    <i class="fas fa-external-link-alt"></i>
+                    Tam Ekranda Aç
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
