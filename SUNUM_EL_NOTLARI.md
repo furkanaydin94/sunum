@@ -35,7 +35,7 @@
 
 **Demo Notları:**
 
-**1. Gemini Gems** - İSPER Asistanı
+**1. Gemini Gems** - Asistan
    - Örnek soru sor, yanıt göster
 
 **2. NotebookLM** - Doküman Analizi

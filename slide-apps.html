@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İSPER | Uygulama Örnekleri</title>
+    <title>Uygulama Örnekleri</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -29,6 +29,106 @@
             display: flex;
             flex-direction: column;
             position: relative;
+        }
+
+        /* Info Panel */
+        .info-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #a5b4fc;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 60;
+            transition: all 0.3s ease;
+        }
+
+        .info-toggle:hover {
+            background: rgba(99, 102, 241, 0.4);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .info-toggle.active {
+            background: rgba(99, 102, 241, 0.5);
+            color: white;
+        }
+
+        .info-panel {
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            width: 440px;
+            max-height: 0;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 16px;
+            z-index: 60;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            box-shadow: none;
+        }
+
+        .info-panel.open {
+            max-height: 650px;
+            opacity: 1;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.1);
+        }
+
+        .info-panel-content {
+            padding: 24px;
+        }
+
+        .info-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-panel-title i {
+            font-size: 16px;
+        }
+
+        .info-panel-text {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+
+        .info-panel-text strong {
+            color: #e2e8f0;
+        }
+
+        .info-password {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: #a5b4fc;
+            letter-spacing: 1px;
         }
 
         .app-frame {
@@ -317,6 +417,45 @@
             </div>
         </div>
     </div>
+
+    <!-- Info Toggle Button -->
+    <button class="info-toggle" id="infoToggle" onclick="toggleInfo()">
+        <i class="fas fa-info"></i>
+    </button>
+
+    <!-- Info Panel -->
+    <div class="info-panel" id="infoPanel">
+        <div class="info-panel-content">
+            <div class="info-panel-title">
+                <i class="fas fa-lightbulb"></i>
+                <span>Bu Uygulama Hakkında</span>
+            </div>
+            <div class="info-panel-text">
+                <strong>Şifre:</strong> Panele erişmek için şifre kısmına <span class="info-password"><i
+                        class="fas fa-key" style="font-size:11px"></i> saha</span> yazınız.<br><br>
+                Bu uygulama, Sosyal Hizmetler Dairesi Başkanlığı uhdesinde yürütülen <strong>İlçe Sorumluluğu
+                    Projesi</strong>'ni sahada yönetmek üzere geliştirdiğim bir araçtır. Proje; ilçelerdeki sosyal
+                sorunların ve sunulan hizmetlerin haritalandırılması, sosyal hizmet alanındaki ihtiyaç ve faaliyetlerin
+                tespit edilmesi, ilgili birimlerle koordinasyonun sağlanması ve hizmet geliştirme süreçlerinin
+                desteklenmesini amaçlamaktadır.<br><br>
+                Bu kapsamda ilçe sorumlularımız tarafından İBB, ilçe belediyeler, kamu kurumları ve sivil toplum
+                kuruluşları ile görüşmeler yürütülmektedir.<br><br>
+                <strong>Uygulamada yer alan bölümler:</strong><br>
+                • <strong>Harita:</strong> Görüşme verilerinden üretilen sosyal sorun ve dezavantajlı grup haritası. Sağ
+                panellerden mahalle düzeyinde görüntüleme yapabilir, seçtiğiniz bölgelere yönelik detaylı istatistikleri
+                görebilirsiniz.<br>
+                • <strong>Atama Listesi:</strong> İlçe sorumlularının görüşme yapacağı aktörlerin listesi ve takibi.<br>
+                • <strong>Formlar:</strong> Saha gözlemlerinin aktarıldığı gözlem formları.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleInfo() {
+            document.getElementById('infoPanel').classList.toggle('open');
+            document.getElementById('infoToggle').classList.toggle('active');
+        }
+    </script>
 </body>
 
 </html>

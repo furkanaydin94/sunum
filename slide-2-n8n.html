@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İSPER | n8n Otomasyon</title>
+    <title>n8n Otomasyon</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -28,6 +28,106 @@
             display: flex;
             flex-direction: column;
             padding: 15px;
+        }
+
+        /* Info Panel */
+        .info-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #a5b4fc;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 60;
+            transition: all 0.3s ease;
+        }
+
+        .info-toggle:hover {
+            background: rgba(99, 102, 241, 0.4);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .info-toggle.active {
+            background: rgba(99, 102, 241, 0.5);
+            color: white;
+        }
+
+        .info-panel {
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            width: 460px;
+            max-height: 0;
+            overflow: hidden;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 16px;
+            z-index: 60;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            box-shadow: none;
+        }
+
+        .info-panel.open {
+            max-height: 70vh;
+            opacity: 1;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.1);
+        }
+
+        .info-panel-content {
+            padding: 24px;
+        }
+
+        .info-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .info-panel-title i {
+            font-size: 16px;
+        }
+
+        .info-panel-text {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .info-panel-text strong {
+            color: #e2e8f0;
+        }
+
+        .info-section-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #a5b4fc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            margin-bottom: 4px;
+            padding: 2px 8px;
+            background: rgba(99, 102, 241, 0.12);
+            border-radius: 4px;
         }
 
         .node-canvas {
@@ -505,14 +605,14 @@
                             <i class="fas fa-robot text-sm"></i>
                         </div>
                         <div>
-                            <div class="text-sm font-bold">İSPER Sistem Asistanı</div>
+                            <div class="text-sm font-bold">Sistem Asistanı</div>
                             <div class="text-[10px] opacity-80 flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 bg-green-400 rounded-full"></span> çevrimiçi
                             </div>
                         </div>
                     </div>
                     <div class="whatsapp-body" id="chatBody">
-                        <div class="message received">👋 Merhaba! İSPER Veri Sistemine hoş geldin.</div>
+                        <div class="message received">👋 Merhaba! Veri Sistemine hoş geldin.</div>
                     </div>
                     <div class="p-2 bg-white flex flex-col gap-2 border-t">
                         <div class="scenario-tabs flex gap-1 flex-wrap mb-2" id="scenarioTabs">
@@ -943,6 +1043,62 @@
             line.style.transform = `rotate(${angle}deg)`;
 
             canvas.appendChild(line);
+        }
+    </script>
+
+    <!-- Info Toggle Button -->
+    <button class="info-toggle" id="infoToggle" onclick="toggleInfo()">
+        <i class="fas fa-info"></i>
+    </button>
+
+    <!-- Info Panel -->
+    <div class="info-panel" id="infoPanel">
+        <div class="info-panel-content">
+            <div class="info-panel-text">
+                <span class="info-section-label">Deneyin</span><br>
+                Prototipi test etmek için soldaki WhatsApp ekranından hazır mesajlara tıklayın ve akışın nasıl
+                çalıştığını izleyin.<br><br>
+                <span class="info-section-label">n8n Nedir?</span><br>
+                <strong>n8n</strong>, farklı uygulamaları ve yapay zeka modellerini birbirine bağlayarak iş akışlarını
+                otomatikleştiren açık kaynak bir otomasyon platformudur. Görsel bir arayüzle uçtan uca iş akışı
+                otomasyonları tasarlayabilirsiniz.<br><br>
+
+                <span class="info-section-label">Bu Örnekte Ne Yapılıyor?</span><br>
+                Burada gördüğünüz akış, WhatsApp üzerinden gelen bir mesajı alıp otomatik rapora dönüştürmek üzere
+                tasarladığım 3 ajanlı bir yapay zeka mimarisidir:<br><br>
+                • <strong>WhatsApp Trigger:</strong> Kullanıcının gönderdiği mesajı yakalar ve iş akışını başlatır.<br>
+                • <strong>Niyet &amp; Filtre Analizi (Ajan 1):</strong> Gemini yapay zekası mesajı analiz eder. Doğal
+                dildeki cümleden ilçe, hizmet türü, hedef kitle gibi filtreleri çıkarır.<br>
+                • <strong>Veri Sorgulama (Ajan 2):</strong> Çıkarılan etiketlerle veritabanında SQL sorgusu
+                çalıştırılır.<br>
+                • <strong>Rapor Sentezi (Ajan 3):</strong> Gelen veriler yapay zeka ile anlamlı bir rapora
+                dönüştürülür.<br>
+                • <strong>Yanıt Gönder:</strong> Oluşan rapor WhatsApp üzerinden kullanıcıya iletilir.<br><br>
+
+                <span class="info-section-label">Vektörel ve Statik Veri Birlikte</span><br>
+                Bu sistem, sunumun 2. sayfasında anlatılan <strong>vektörel veri</strong> ile <strong>statik
+                    verinin</strong> birlikte kullanıldığı gerçek bir örnektir. Kullanıcı "Bakırköy çocuk hizmetleri?"
+                yazdığında, yapay zeka bu cümledeki <em>niyeti ve anlamı</em> vektörel olarak çözümler — yani
+                kelimelerin birebir eşleşmesine değil, anlam yakınlığına bakar. Oluşan etiketler (ilçe: Bakırköy, alan:
+                çocuk hizmetleri) ise veritabanında <strong>statik filtreleme</strong> için kullanılır ve yüzde yüz
+                kesin sonuçlarla gerekli bilgiler getirilir. Böylece vektörel verinin esnekliği ile statik verinin
+                kesinliği bir araya gelerek hızlı, verimli ve tam otomatik raporlar üretilmiş olur.<br><br>
+
+                <span class="info-section-label">n8n'in Diğer Kullanım Alanları</span><br>
+                n8n ile iş akışı otomasyonları uçtan uca tasarlanır. Örneğin:<br>
+                • Gelen e-posta veya form yanıtlarını otomatik sınıflandırıp ilgili birime yönlendirme<br>
+                • Periyodik raporların zamanlanmış şekilde oluşturulup karar vericilere iletilmesi<br>
+                • Farklı sistemler arası veri senkronizasyonu (Excel ↔ veritabanı ↔ API)<br>
+                • Belge işleme: gelen dosyaları otomatik analiz edip özetleme ve arşivleme<br>
+                • Onay süreçleri: talep → değerlendirme → onay → bildirim akışlarını otomatikleştirme
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleInfo() {
+            document.getElementById('infoPanel').classList.toggle('open');
+            document.getElementById('infoToggle').classList.toggle('active');
         }
     </script>
 </body>

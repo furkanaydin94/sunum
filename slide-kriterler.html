@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İSPER | Kriterler</title>
+    <title>Kriterler</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -29,6 +29,90 @@
             display: flex;
             flex-direction: column;
             position: relative;
+        }
+
+        /* Info Panel */
+        .info-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #a5b4fc;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 60;
+            transition: all 0.3s ease;
+        }
+
+        .info-toggle:hover {
+            background: rgba(99, 102, 241, 0.4);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .info-toggle.active {
+            background: rgba(99, 102, 241, 0.5);
+            color: white;
+        }
+
+        .info-panel {
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            width: 450px;
+            max-height: 0;
+            overflow: hidden;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 16px;
+            z-index: 60;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            box-shadow: none;
+        }
+
+        .info-panel.open {
+            max-height: 70vh;
+            opacity: 1;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.1);
+        }
+
+        .info-panel-content {
+            padding: 24px;
+        }
+
+        .info-panel-text {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .info-panel-text strong {
+            color: #e2e8f0;
+        }
+
+        .info-section-label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #a5b4fc;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            margin-bottom: 4px;
+            padding: 2px 8px;
+            background: rgba(99, 102, 241, 0.12);
+            border-radius: 4px;
         }
 
         .app-frame {
@@ -313,6 +397,44 @@
             </div>
         </div>
     </div>
+
+    <!-- Info Toggle Button -->
+    <button class="info-toggle" id="infoToggle" onclick="toggleInfo()">
+        <i class="fas fa-info"></i>
+    </button>
+
+    <!-- Info Panel -->
+    <div class="info-panel" id="infoPanel">
+        <div class="info-panel-content">
+            <div class="info-panel-text">
+                <span class="info-section-label">Bu Çalışma Nedir?</span><br>
+                Sosyal Hizmetler Dairesi Başkanlığı bünyesinde sunulan hizmetlerin analiz edilmesiyle, uygulama
+                biçimlerini interaktif bir akış diyagramı üzerinden modellediğim bir çalışmadır. Hizmet akış
+                süreçlerinin verimlilik odaklı yapılandırılması ve dezavantajlılık durumlarının hizmetten faydalanmaya
+                etkisinin analizi için kurul kararlarına yön vermek amacıyla hazırlanmıştır.<br><br>
+
+                <span class="info-section-label">Nasıl Kullanılır?</span><br>
+                • En solda hizmetin sunulma yöntemlerine ait <strong>filtreler</strong> yer almaktadır.<br>
+                • <strong>Sosyoekonomik Değerlendirme</strong> ve <strong>Kriter Sınırları</strong> nodlarına
+                tıkladığınızda, çeşitli dezavantajlılık durumlarının hizmetten faydalanmaya etkilerini
+                görebilirsiniz.<br>
+                • <strong>Üst Grup</strong>, <strong>Grup Etiketi</strong> ve <strong>Durum</strong> seçenekleri ile
+                görünüm türlerini değiştirebilirsiniz.<br>
+                • Herhangi bir kriter tanımına veya hizmete tıkladığınızda <strong>hızlı filtreleme</strong>
+                yapabilirsiniz.<br><br>
+
+                Böylece hem hizmet akışını bütünsel olarak anlayabilir, hem de farklı kriterler arasında hızlıca
+                karşılaştırma yapabilirsiniz.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleInfo() {
+            document.getElementById('infoPanel').classList.toggle('open');
+            document.getElementById('infoToggle').classList.toggle('active');
+        }
+    </script>
 </body>
 
 </html>
