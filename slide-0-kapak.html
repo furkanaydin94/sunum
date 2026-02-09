@@ -112,6 +112,131 @@
             line-height: 1.7;
             color: #cbd5e1;
         }
+
+        /* Sidebar Navigation Hint */
+        .sidebar-hint {
+            position: fixed;
+            top: 50%;
+            left: 80px;
+            transform: translateY(-50%);
+            z-index: 55;
+            animation: sideHintIn 0.5s ease 1.5s both;
+        }
+
+        .sidebar-hint-bubble {
+            background: #0f172a;
+            backdrop-filter: blur(12px);
+            border: 1px solid #1e293b;
+            border-radius: 18px;
+            padding: 28px 32px;
+            color: #e2e8f0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 420px;
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .sidebar-hint-bubble::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -10px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-right: 10px solid #0f172a;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+        }
+
+        .sidebar-hint-close {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px 6px;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .sidebar-hint-close:hover {
+            color: #94a3b8;
+        }
+
+        .sidebar-hint-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 0;
+        }
+
+        .sidebar-hint-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-hint-divider {
+            height: 1px;
+            background: #1e293b;
+            margin: 10px 0;
+        }
+
+        .sidebar-hint-keys {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .sidebar-hint-keys kbd {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .sidebar-hint.hide {
+            animation: sideHintOut 0.3s ease forwards;
+        }
+
+        @keyframes sideHintIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) translateX(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+        }
+
+        @keyframes sideHintOut {
+            from {
+                opacity: 1;
+                transform: translateY(-50%) translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-50%) translateX(-15px);
+            }
+        }
     </style>
 </head>
 
@@ -398,10 +523,10 @@
                     </p>
 
                     <div class="flex justify-center gap-4 text-sm">
-                        <span
-                            class="px-4 py-2 bg-blue-500/20 text-blue-300 rounded-full border border-blue-500/30">Yaygın</span>
-                        <span
-                            class="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full border border-purple-500/30">Detaylı</span>
+                        <a href="slide-demo-example.html"
+                            class="px-4 py-2 bg-blue-500/20 text-blue-300 rounded-full border border-blue-500/30 hover:bg-blue-500/40 transition-all cursor-pointer no-underline">Yaygın</a>
+                        <a href="slide-apps.html"
+                            class="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full border border-purple-500/30 hover:bg-purple-500/40 transition-all cursor-pointer no-underline">Detaylı</a>
                     </div>
                 </div>
 
@@ -437,11 +562,55 @@
         </div>
     </div>
 
+    <!-- Sidebar Navigation Hint -->
+    <div class="sidebar-hint" id="sidebarHint">
+        <div class="sidebar-hint-bubble">
+            <button class="sidebar-hint-close" onclick="closeSidebarHint()">&times;</button>
+            <div
+                style="font-weight:600; margin-bottom:12px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#64748b;">
+                Navigasyon</div>
+            <div class="sidebar-hint-item">
+                <div class="sidebar-hint-icon" style="background:#2563eb; color:white;"><i class="fas fa-home"
+                        style="font-size:11px"></i></div>
+                <span style="color:#94a3b8;">Ana Sayfa</span>
+            </div>
+            <div class="sidebar-hint-item">
+                <div class="sidebar-hint-icon"><i class="fas fa-brain" style="font-size:11px; color:#94a3b8;"></i></div>
+                <span style="color:#94a3b8;">Vektörel Veri</span>
+            </div>
+            <div class="sidebar-hint-item">
+                <div class="sidebar-hint-icon"><i class="fas fa-robot" style="font-size:11px; color:#94a3b8;"></i></div>
+                <span style="color:#94a3b8;">Yaygın Kullanım Araçları</span>
+            </div>
+            <div class="sidebar-hint-item">
+                <div class="sidebar-hint-icon"><i class="fas fa-globe" style="font-size:11px; color:#94a3b8;"></i></div>
+                <span style="color:#94a3b8;">Detaylı Kullanım Örnekleri <span style="color:#475569;">(4
+                        sayfa)</span></span>
+            </div>
+            <div class="sidebar-hint-divider"></div>
+            <div style="font-size:12px; color:#64748b; line-height:1.7;">
+                Butonlara tıklayarak veya
+                <div class="sidebar-hint-keys">
+                    <kbd>◀</kbd> <kbd>▶</kbd>
+                </div>
+                yön tuşlarıyla sayfalar arası geçiş yapabilirsiniz.
+            </div>
+        </div>
+    </div>
+
     <script>
         function toggleInfo() {
             document.getElementById('infoPanel').classList.toggle('open');
             document.getElementById('infoToggle').classList.toggle('active');
         }
+
+        // Sidebar hint
+        function closeSidebarHint() {
+            var hint = document.getElementById('sidebarHint');
+            hint.classList.add('hide');
+            setTimeout(function () { hint.style.display = 'none'; }, 300);
+        }
+        setTimeout(closeSidebarHint, 10000);
     </script>
 </body>
 
